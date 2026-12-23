@@ -9,6 +9,10 @@ const FAQS = [
     a: 'Tidak. WebKasir berjalan langsung di browser laptop, PC Windows/Mac, maupun tablet. Untuk cetak kertas, cukup gunakan printer thermal USB atau Bluetooth 58mm/80mm yang banyak dijual untuk UMKM.',
   },
   {
+    q: 'Bagaimana cara kerja Tutup Shift Blind Close dan Buku Kasbon?',
+    a: 'Saat buka shift, kasir mencatat modal awal laci. Ketika tutup shift, kasir menghitung uang tunai fisik di laci tanpa melihat angka ekspektasi sistem (Blind Close), lalu sistem otomatis menghitung selisihnya dan melaporkannya ke Owner. Untuk pelanggan yang berhutang, kasir cukup memilih metode Kasbon (bisa dengan DP), lalu melacak cicilan dan mengirim pengingat tagihan via WhatsApp dalam 1 klik.',
+  },
+  {
     q: 'Bagaimana cara kerja struk digital PDF & WhatsApp?',
     a: 'Saat kasir menyelesaikan pembayaran, sistem otomatis menyusun file PDF struk ukuran 80mm dan menyimpannya di penyimpanan cloud MinIO. Kasir bisa mencetak kertas saat itu juga atau menekan tombol WhatsApp untuk mengirim link struk resmi ke pembeli.',
   },
@@ -18,11 +22,11 @@ const FAQS = [
   },
   {
     q: 'Bagaimana pemilik toko memantau aktivitas kasir & staf gudang?',
-    a: 'Kasirin menyediakan fitur Audit Log khusus Pemilik Toko (Owner) yang mencatat seluruh aktivitas penting—mulai dari checkout, pembatalan nota, perubahan stok, hingga pembuatan PO—tanpa memenuhi log dengan aktivitas login.',
+    a: 'KiosHub menyediakan fitur Audit Log khusus Pemilik Toko (Owner) yang mencatat seluruh aktivitas penting—mulai dari checkout, pembatalan nota, selisih tutup shift, pembayaran kasbon, perubahan stok, hingga pembuatan PO—tanpa memenuhi log dengan aktivitas login.',
   },
   {
     q: 'Bagaimana jika jumlah kasir di toko saya melebihi 5 atau 15 user?',
-    a: 'Anda tidak perlu mengganti paket langganan hanya karena menambah kasir. Dari menu Paket & Add-On di WebKasir, Anda bisa membeli Add-On +1 atau +5 slot user aktif per bulan.',
+    a: 'Anda tidak perlu mengganti paket langganan hanya karena menambah kasir. Dari menu Paket & Add-On di WebKasir (atau langsung saat daftar), Anda bisa membeli Add-On slot user aktif Rp 15.000/user per bulan.',
   },
 ]
 

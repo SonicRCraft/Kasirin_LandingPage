@@ -1,6 +1,6 @@
-# Kasirin Landing Page (`Kasirin_LandingPage`)
+# KiosHub Landing Page (`Kasirin_LandingPage`)
 
-Situs marketing publik untuk platform **Kasirin** (`kasirin.id`), dibangun dengan **Next.js 15 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**.
+Situs marketing publik untuk platform **KiosHub** (`kioshub.id`), dibangun dengan **Next.js 15 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**.
 
 Repository: `https://github.com/SonicRCraft/Kasirin_LandingPage.git`
 
@@ -17,7 +17,7 @@ Repository: `https://github.com/SonicRCraft/Kasirin_LandingPage.git`
 ## Cara Kerja & Arsitektur
 
 1. **Halaman Marketing & Konversi Pengguna**:
-   - Landing page menampilkan informasi produk SaaS POS & manajemen stok UMKM **Kasirin**, simulasi fitur **EOQ / ROP**, kalkulator harga paket & add-on user, serta FAQ.
+   - Landing page menampilkan informasi produk SaaS POS & manajemen stok UMKM **KiosHub**, simulasi fitur **EOQ / ROP**, kalkulator harga paket & add-on user, serta FAQ.
 2. **Integrasi ke Aplikasi WebKasir (`NEXT_PUBLIC_WEB_KASIR_URL`)**:
    - Tombol ajakan (*CTA* seperti **Masuk**, **Daftar Gratis**, dan tombol dari kalkulator paket) mengarahkan pengguna langsung ke URL aplikasi frontend **WebKasir** (`Kasirin_FE`) yang dikonfigurasi melalui environment variable `NEXT_PUBLIC_WEB_KASIR_URL` (default `http://localhost:5173`).
    - Landing page tidak menyimpan kredensial maupun terhubung langsung ke database — seluruh alur autentikasi dan transaksi ditangani oleh WebKasir & Backend API.
@@ -32,7 +32,7 @@ landing-page/
 │   │   ├── layout.tsx           # Root layout & metadata halaman
 │   │   └── page.tsx             # Halaman utama landing page
 │   └── components/
-│       ├── BrandMark.tsx        # Logo / identitas brand Kasirin
+│       ├── BrandMark.tsx        # Logo / identitas brand KiosHub
 │       ├── EoqPreviewSection.tsx # Preview interaktif perhitungan EOQ & ROP
 │       ├── FaqSection.tsx       # Bagian pertanyaan yang sering diajukan (FAQ)
 │       ├── Navbar.tsx           # Navigasi atas & CTA ke WebKasir

@@ -23,7 +23,7 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Kasirin — Aplikasi Kasir & Stok Pintar (EOQ & ROP) untuk UMKM',
+  title: 'KiosHub — Aplikasi Kasir & Stok Pintar (EOQ & ROP) untuk UMKM',
   description:
     'Web SaaS Kasir (POS), Cetak Struk Thermal & WhatsApp, Manajemen Stok EOQ & ROP, serta Audit Log untuk toko kelontong dan UMKM Indonesia.',
 }

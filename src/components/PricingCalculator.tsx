@@ -3,8 +3,6 @@
 import { useState } from 'react'
 import { Check, Minus, Plus } from 'lucide-react'
 
-const WEB_KASIR_URL = process.env.NEXT_PUBLIC_WEB_KASIR_URL || 'http://localhost:5173'
-
 function formatIDR(n: number) {
   return `Rp ${n.toLocaleString('id-ID')}`
 }
@@ -32,13 +30,13 @@ export function PricingCalculator() {
             </h2>
           </div>
           <p className="max-w-md text-sm text-slate-600">
-            Semua paket mendapatkan masa coba gratis 14 hari. Jika jumlah kasir bertambah, tambah
-            slot lewat Add-On User tanpa harus ganti paket.
+            Uji coba gratis 14 hari tersedia khusus untuk Paket Reguler (Biasa). Paket Premium dapat
+            langsung diaktifkan melalui pembelian paket.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Paket Biasa */}
+          {/* Paket Reguler (Biasa) */}
           <div
             onClick={() => setSelectedPlan('biasa')}
             className={`flex cursor-pointer flex-col justify-between rounded-xl border bg-white p-7 transition-colors ${
@@ -50,7 +48,7 @@ export function PricingCalculator() {
             <div>
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900">Paket Biasa</h3>
+                  <h3 className="text-xl font-bold text-slate-900">Paket Reguler (Biasa)</h3>
                   <p className="mt-0.5 text-xs text-slate-500">
                     Untuk warung sembako &amp; toko kelontong harian
                   </p>
@@ -69,11 +67,11 @@ export function PricingCalculator() {
 
               <ul className="mt-6 space-y-3 text-sm text-slate-700">
                 {[
-                  'Kasir POS cepat + dukungan scan barcode USB/Bluetooth',
-                  'Cetak struk thermal 58mm & 80mm langsung dari browser',
-                  'Arsip struk digital PDF di MinIO & kirim tautan WhatsApp',
-                  'Master produk, kategori, harga jual & potong stok otomatis',
-                  'Dashboard omzet harian, bulanan & Audit Log untuk Owner',
+                  'Kasir POS cepat (Tunai, QRIS, Transfer, Kasbon) + barcode & Offline PWA',
+                  'Tutup Shift & Rekonsiliasi Laci Kasir (Blind Close) anti uang selisih',
+                  'Buku Kasbon / Piutang Pelanggan + Tagih WhatsApp 1-Klik',
+                  'Cetak struk thermal 58/80mm & arsip PDF MinIO kirim WhatsApp',
+                  'Subdomain kios sendiri (namatoko.kioshub.id) + Audit Log Owner',
                   'Batas 5 akun user aktif (Owner & Kasir + Add-On User)',
                 ].map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5">
@@ -84,12 +82,20 @@ export function PricingCalculator() {
               </ul>
             </div>
 
-            <a
-              href={`${WEB_KASIR_URL}/register?plan=biasa`}
-              className="mt-8 block w-full rounded-lg border border-slate-900 bg-white py-2.5 text-center text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
-            >
-              Pilih Paket Biasa
-            </a>
+            <div className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <a
+                href="/register?plan=biasa&mode=trial"
+                className="block w-full rounded-lg border border-slate-900 bg-white py-2.5 text-center text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
+              >
+                Uji Coba 14 Hari
+              </a>
+              <a
+                href="/register?plan=biasa&mode=paid"
+                className="block w-full rounded-lg bg-slate-900 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+              >
+                Beli Paket Reguler
+              </a>
+            </div>
           </div>
 
           {/* Paket Premium */}
@@ -128,11 +134,11 @@ export function PricingCalculator() {
 
               <ul className="mt-6 space-y-3 text-sm text-slate-700">
                 {[
-                  'Semua fitur Paket Biasa + logo toko di header struk',
+                  'Semua fitur Paket Reguler (Shift Blind Close & Buku Kasbon WA) + logo di struk',
                   'Engine EOQ & ROP otomatis dari histori transaksi kasir',
-                  'Peringatan stok kritis (ROP Alert) & 1-klik Draft PO',
+                  'Peringatan stok kritis (ROP Alert) & 1-klik Draft Purchase Order (PO)',
                   'Kartu stok (Stock Movement), Stock Opname & Master Supplier',
-                  'Dashboard estimasi laba kotor (HPP) & nilai aset stok',
+                  'Dashboard estimasi laba kotor (HPP) & nilai aset stok gudang',
                   'Batas 15 akun user aktif (Owner, Kasir & Admin Gudang)',
                 ].map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5">
@@ -143,12 +149,17 @@ export function PricingCalculator() {
               </ul>
             </div>
 
-            <a
-              href={`${WEB_KASIR_URL}/register?plan=premium`}
-              className="mt-8 block w-full rounded-lg bg-blue-600 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
-            >
-              Pilih Paket Premium
-            </a>
+            <div className="mt-8 space-y-2">
+              <a
+                href="/register?plan=premium&mode=paid"
+                className="block w-full rounded-lg bg-blue-600 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              >
+                Beli Paket Premium
+              </a>
+              <p className="text-center text-[11px] text-slate-500">
+                Khusus berlangganan langsung (uji coba 14 hari hanya untuk Paket Reguler)
+              </p>
+            </div>
           </div>
         </div>
 
@@ -160,7 +171,7 @@ export function PricingCalculator() {
                 Add-On Slot User · Rp 15.000 / user / bulan
               </p>
               <p className="mt-1 text-base font-bold text-slate-900">
-                {selectedPlan === 'biasa' ? 'Paket Biasa (5 user)' : 'Paket Premium (15 user)'} +{' '}
+                {selectedPlan === 'biasa' ? 'Paket Reguler (5 user)' : 'Paket Premium (15 user)'} +{' '}
                 <span className="tabular-nums">{extraUsers}</span> Add-On ={' '}
                 <span className="text-blue-600 tabular-nums">{totalSeats} Total User</span>
               </p>
@@ -171,7 +182,7 @@ export function PricingCalculator() {
                 <button
                   type="button"
                   onClick={() => setExtraUsers((v) => Math.max(0, v - 1))}
-                  className="flex h-8 w-8 items-center justify-center rounded-md bg-white border border-slate-200 hover:bg-slate-100 cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white hover:bg-slate-100 cursor-pointer"
                   aria-label="Kurangi user"
                 >
                   <Minus className="h-3.5 w-3.5" />
@@ -182,7 +193,7 @@ export function PricingCalculator() {
                 <button
                   type="button"
                   onClick={() => setExtraUsers((v) => v + 1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-md bg-white border border-slate-200 hover:bg-slate-100 cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white hover:bg-slate-100 cursor-pointer"
                   aria-label="Tambah user"
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -204,10 +215,20 @@ export function PricingCalculator() {
               </div>
 
               <a
-                href={`${WEB_KASIR_URL}/register?plan=${selectedPlan}`}
+                href={
+                  selectedPlan === 'biasa'
+                    ? extraUsers > 0
+                      ? '/register?plan=biasa&mode=paid'
+                      : '/register?plan=biasa&mode=trial'
+                    : '/register?plan=premium&mode=paid'
+                }
                 className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
               >
-                Mulai Trial
+                {selectedPlan === 'biasa'
+                  ? extraUsers > 0
+                    ? 'Beli Paket Reguler'
+                    : 'Mulai Uji Coba'
+                  : 'Beli Paket Premium'}
               </a>
             </div>
           </div>

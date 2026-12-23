@@ -38,3 +38,12 @@ h3,
   background-size: 12px 8px;
   background-repeat: repeat-x;
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

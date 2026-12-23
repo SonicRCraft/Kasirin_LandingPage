@@ -6,12 +6,13 @@ interface BrandMarkProps {
 export function BrandMark({ className = 'h-8 w-8', inverted = false }: BrandMarkProps) {
   const bg = inverted ? '#FFFFFF' : '#2563EB'
   const fg = inverted ? '#2563EB' : '#FFFFFF'
-  const bar1 = inverted ? '#FFFFFF' : '#1E40AF'
-  const bar2 = inverted ? '#DBEAFE' : '#64748B'
-  const bar3 = inverted ? '#93C5FD' : '#059669'
+  const accent = inverted ? '#60A5FA' : '#93C5FD'
+  const dot = '#10B981'
 
   return (
     <svg
+      width={32}
+      height={32}
       viewBox="0 0 36 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -19,13 +20,21 @@ export function BrandMark({ className = 'h-8 w-8', inverted = false }: BrandMark
       aria-hidden="true"
     >
       <rect width="36" height="36" rx="9" fill={bg} />
+      {/* Kiosk awning roof */}
       <path
-        d="M10 8.5C10 7.67157 10.6716 7 11.5 7H24.5C25.3284 7 26 7.67157 26 8.5V28.5L23.3 26.7L20.65 28.5L18 26.7L15.35 28.5L12.7 26.7L10 28.5V8.5Z"
+        d="M8.5 14.5L10.3 9.2C10.55 8.48 11.22 8 11.98 8H24.02C24.78 8 25.45 8.48 25.7 9.2L27.5 14.5C27.5 16.05 26.25 17.3 24.7 17.3C23.58 17.3 22.62 16.65 22.15 15.7C21.68 16.65 20.72 17.3 19.6 17.3C18.48 17.3 17.52 16.65 17.05 15.7C16.58 16.65 15.62 17.3 14.5 17.3C13.38 17.3 12.42 16.65 11.95 15.7C11.48 16.65 10.52 17.3 9.4 17.3C8.55 17.3 8.5 16.05 8.5 14.5Z"
         fill={fg}
       />
-      <rect x="13" y="11" width="10" height="2.2" rx="1" fill={bar1} />
-      <rect x="13" y="15.5" width="6.5" height="2" rx="1" fill={bar2} opacity="0.7" />
-      <rect x="13" y="19.5" width="10" height="2.2" rx="1" fill={bar3} />
+      {/* Storefront body */}
+      <path
+        d="M10.5 18.8H25.5V26.2C25.5 27.19 24.69 28 23.7 28H12.3C11.31 28 10.5 27.19 10.5 26.2V18.8Z"
+        fill={fg}
+        fillOpacity="0.92"
+      />
+      {/* Counter window + hub indicator */}
+      <rect x="13" y="21" width="6.5" height="4.2" rx="1.1" fill={bg} />
+      <rect x="21" y="21" width="2.4" height="7" rx="0.8" fill={accent} />
+      <circle cx="28.5" cy="8.5" r="2.5" fill={dot} />
     </svg>
   )
 }

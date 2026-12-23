@@ -94,7 +94,7 @@ export function EoqPreviewSection() {
             </h2>
             <p className="text-sm leading-relaxed text-slate-300">
               Di warung, masalah terbesar biasanya dua: barang laris mendadak kosong saat ramai,
-              atau modal habis menumpuk di barang yang lambat laku. Kasirin membaca histori
+              atau modal habis menumpuk di barang yang lambat laku. KiosHub membaca histori
               penjualan kasir untuk menghitung <strong className="text-white">ROP</strong> (batas
               aman stok) dan <strong className="text-white">EOQ</strong> (jumlah pesan optimal)
               secara otomatis.
