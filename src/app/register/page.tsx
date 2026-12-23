@@ -22,7 +22,8 @@ import {
 import { BrandMark } from '@/components/BrandMark'
 
 const WEB_KASIR_URL = process.env.NEXT_PUBLIC_WEB_KASIR_URL || 'http://localhost:5173'
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000'
+const rawApiBase = process.env.NEXT_PUBLIC_API_BASE_URL
+const API_BASE_URL = rawApiBase === '__SAME_ORIGIN__' ? '' : (rawApiBase || 'http://127.0.0.1:8000')
 
 type TierCode = 'trial' | 'reguler' | 'premium'
 

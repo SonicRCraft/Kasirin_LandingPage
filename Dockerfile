@@ -11,7 +11,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ARG NEXT_PUBLIC_WEB_KASIR_URL=https://app.kioshub.example.com
-ARG NEXT_PUBLIC_API_BASE_URL=https://api.kioshub.example.com
+ARG NEXT_PUBLIC_API_BASE_URL=__SAME_ORIGIN__
 ENV NEXT_PUBLIC_WEB_KASIR_URL=$NEXT_PUBLIC_WEB_KASIR_URL \
     NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \
     NEXT_TELEMETRY_DISABLED=1
@@ -30,7 +30,6 @@ ENV NODE_ENV=production \
 RUN addgroup --system --gid 1001 nodejs \
     && adduser --system --uid 1001 nextjs
 
-COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
