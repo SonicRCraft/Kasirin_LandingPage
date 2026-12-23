@@ -27,6 +27,22 @@ const WEB_KASIR_URL = process.env.NEXT_PUBLIC_WEB_KASIR_URL || 'http://localhost
 const rawApiBase = process.env.NEXT_PUBLIC_API_BASE_URL
 const API_BASE_URL = rawApiBase === '__SAME_ORIGIN__' ? '' : (rawApiBase || 'http://127.0.0.1:8000')
 
+function buildTenantLoginUrl(slug: string): string {
+  const cleanSlug = slug.trim().toLowerCase()
+  if (!cleanSlug) return `${WEB_KASIR_URL}/login`
+  try {
+    const parsed = new URL(WEB_KASIR_URL)
+    if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
+      return `${WEB_KASIR_URL}/login`
+    }
+    const parts = parsed.hostname.split('.')
+    const baseDomain = parts.length > 2 ? parts.slice(1).join('.') : parsed.hostname
+    return `${parsed.protocol}//${cleanSlug}.${baseDomain}/login`
+  } catch {
+    return `https://${cleanSlug}.kioshub.my.id/login`
+  }
+}
+
 type TierCode = 'trial' | 'reguler' | 'premium'
 
 const ADDON_PRICE = 15000
@@ -52,10 +68,10 @@ const TIER_INFO: Record<
     badge: 'Gratis 14 Hari',
     priceLabel: 'Rp 0',
     priceNum: 0,
-    seats: 1,
+    seats: 3,
     canAddUsers: false,
     description:
-      'Coba fitur kasir POS, cetak struk thermal & PDF WhatsApp gratis 14 hari. Hanya untuk 1 akun Pemilik Toko (tidak bisa menambah user).',
+      'Coba fitur kasir POS, cetak struk thermal & PDF WhatsApp gratis 14 hari. Maksimal 3 akun user aktif (Pemilik Toko & Kasir, tanpa Add-On User).',
   },
   reguler: {
     planCode: 'biasa',
@@ -269,14 +285,6 @@ function RegisterFlow() {
             >
               Pilih Paket di Halaman Utama <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href={`${WEB_KASIR_URL}/login`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-            >
-              Sudah Punya Akun? Masuk
-            </a>
           </div>
         </div>
       </div>
@@ -425,17 +433,6 @@ function RegisterFlow() {
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Kembali ke Halaman Utama
         </a>
-        <span className="text-xs text-slate-500">
-          Sudah punya akun aktif?{' '}
-          <a
-            href={`${WEB_KASIR_URL}/login`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-blue-600 hover:underline"
-          >
-            Masuk di WebKasir &rarr;
-          </a>
-        </span>
       </div>
 
       <div className="grid flex-1 grid-cols-1 gap-7 lg:min-h-0 lg:grid-cols-12">
@@ -499,7 +496,7 @@ function RegisterFlow() {
                 <span>
                   {tierMeta.mode === 'paid'
                     ? 'Paket & slot user aktif setelah pembayaran dikonfirmasi'
-                    : 'Free Trial aktif instan untuk 1 akun Pemilik Toko'}
+                    : 'Free Trial aktif instan hingga 3 akun user aktif'}
                 </span>
               </div>
             </div>
@@ -569,7 +566,7 @@ function RegisterFlow() {
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {(
                       [
-                        { key: 'trial' as TierCode, icon: Sparkles, title: 'Free Trial', sub: 'Rp 0 · 14 Hari · 1 User' },
+                        { key: 'trial' as TierCode, icon: Sparkles, title: 'Free Trial', sub: 'Rp 0 · 14 Hari · 3 User' },
                         { key: 'reguler' as TierCode, icon: CreditCard, title: 'Paket Reguler', sub: 'Rp 49rb/bln · 5 User' },
                         { key: 'premium' as TierCode, icon: Crown, title: 'Paket Premium', sub: 'Rp 149rb/bln · 15 User' },
                       ] as const
@@ -610,7 +607,7 @@ function RegisterFlow() {
                             <p className="mt-0.5 text-[11px] font-medium text-blue-700">{item.sub}</p>
                             <p className="mt-1 text-[10.5px] leading-snug text-slate-600">
                               {item.key === 'trial'
-                                ? 'Uji coba fitur dasar untuk 1 Owner saja.'
+                                ? 'Uji coba fitur dasar hingga 3 user aktif.'
                                 : item.key === 'reguler'
                                   ? 'Kasir, Shift Laci, Kasbon WA, bisa tambah user.'
                                   : 'Semua fitur + EOQ/ROP & gudang, bisa tambah user.'}
@@ -633,7 +630,7 @@ function RegisterFlow() {
                           <p className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
                             {tierMeta.canAddUsers
                               ? 'Tambahkan slot kasir/staf ekstra sekarang. Biayanya otomatis digabung ke dalam 1 pembayaran paket Anda.'
-                              : 'Free Trial hanya untuk 1 akun Pemilik Toko dan tidak dapat menambah user. Pilih Paket Reguler atau Premium untuk menambahkan user.'}
+                              : 'Free Trial dibatasi maksimal 3 user aktif dan tidak dapat membeli Add-On User. Pilih Paket Reguler atau Premium untuk menambahkan slot user ekstra.'}
                           </p>
                         </div>
                       </div>
@@ -1073,7 +1070,7 @@ function RegisterFlow() {
                     Kembali ke Halaman Utama
                   </a>
                   <a
-                    href={`${WEB_KASIR_URL}/login`}
+                    href={buildTenantLoginUrl(registeredSlug)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
@@ -1096,7 +1093,7 @@ function RegisterFlow() {
                   <p className="mt-2 text-sm text-slate-600">
                     {tierMeta.mode === 'paid'
                       ? `Pembayaran ${tierMeta.name}${effectiveExtraUsers > 0 ? ` + ${effectiveExtraUsers} Add User` : ''} berhasil dikonfirmasi untuk 30 hari.`
-                      : 'Free Trial 14 hari sudah aktif untuk 1 akun Pemilik Toko.'}
+                      : 'Free Trial 14 hari sudah aktif dengan kuota hingga 3 akun user aktif.'}
                   </p>
                 </div>
 
@@ -1118,7 +1115,7 @@ function RegisterFlow() {
 
                 <div className="pt-2">
                   <a
-                    href={`${WEB_KASIR_URL}/login`}
+                    href={buildTenantLoginUrl(registeredSlug)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 hover:bg-blue-700"
@@ -1151,14 +1148,6 @@ export default function RegisterPage() {
                 Hub Kios &amp; POS
               </span>
             </div>
-          </a>
-          <a
-            href={`${WEB_KASIR_URL}/login`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
-          >
-            Masuk WebKasir
           </a>
         </div>
       </header>

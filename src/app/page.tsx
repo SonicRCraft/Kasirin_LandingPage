@@ -20,8 +20,6 @@ import { EoqPreviewSection } from '@/components/EoqPreviewSection'
 import { PricingCalculator } from '@/components/PricingCalculator'
 import { FaqSection } from '@/components/FaqSection'
 
-const WEB_KASIR_URL = process.env.NEXT_PUBLIC_WEB_KASIR_URL || 'http://localhost:5173'
-
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
@@ -479,14 +477,6 @@ export default function HomePage() {
             </a>
             <a href="#harga" className="transition-colors hover:text-blue-600">
               Paket &amp; Harga
-            </a>
-            <a
-              href={`${WEB_KASIR_URL}/login`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-600 hover:text-blue-700"
-            >
-              Masuk KiosHub &rarr;
             </a>
           </div>
         </div>
