@@ -1,6 +1,6 @@
-# KiosHub Landing Page (`Kasirin_LandingPage`)
+﻿# KiosHub Landing Page (`Kasirin_LandingPage`)
 
-Situs marketing publik untuk platform **KiosHub** (`kioshub.id`), dibangun dengan **Next.js 15 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**.
+Situs marketing publik untuk platform **KiosHub** (`kioshub.my.id`), dibangun dengan **Next.js 15 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**.
 
 Repository: `https://github.com/SonicRCraft/Kasirin_LandingPage.git`
 

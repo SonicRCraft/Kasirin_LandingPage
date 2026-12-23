@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState } from 'react'
 import { Check, Minus, Plus } from 'lucide-react'
@@ -71,7 +71,7 @@ export function PricingCalculator() {
                   'Tutup Shift & Rekonsiliasi Laci Kasir (Blind Close) anti uang selisih',
                   'Buku Kasbon / Piutang Pelanggan + Tagih WhatsApp 1-Klik',
                   'Cetak struk thermal 58/80mm & arsip PDF MinIO kirim WhatsApp',
-                  'Subdomain kios sendiri (namatoko.kioshub.id) + Audit Log Owner',
+                  'Subdomain kios sendiri (namatoko.kioshub.my.id) + Audit Log Owner',
                   'Batas 5 akun user aktif (Owner & Kasir + Add-On User)',
                 ].map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5">

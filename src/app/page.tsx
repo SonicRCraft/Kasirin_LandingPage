@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArrowRight,
   BarChart3,
   BookOpen,
@@ -50,7 +50,7 @@ export default function HomePage() {
               <p className="max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
                 Punya alamat toko sendiri (
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-blue-700">
-                  namakios.kioshub.id
+                  namakios.kioshub.my.id
                 </code>
                 ), kasir cepat mode offline PWA,{' '}
                 <strong className="font-semibold text-slate-900">Tutup Shift laci (Blind Close)</strong>,{' '}
@@ -109,7 +109,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 shadow-2xs">
                     <Lock className="h-3 w-3 text-emerald-600" />
-                    <span className="font-mono">sumberrejeki.kioshub.id/pos</span>
+                    <span className="font-mono">sumberrejeki.kioshub.my.id/pos</span>
                   </div>
                   <span className="hidden rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 sm:inline-flex">
                     Online · PWA
@@ -281,7 +281,7 @@ export default function HomePage() {
                 <p className="font-semibold text-slate-900">Struk Belanja *Toko Sumber Rejeki*</p>
                 <p className="text-slate-500">No: INV-20261204-0048 · Total: Rp 163.000</p>
                 <p className="mt-1 truncate text-blue-600">
-                  Unduh Struk PDF: https://api.kioshub.id/receipt/INV-0048.pdf
+                  Unduh Struk PDF: https://api.kioshub.my.id/receipt/INV-0048.pdf
                 </p>
               </div>
             </div>
@@ -371,7 +371,7 @@ export default function HomePage() {
                 offline terisolasi per alamat.
               </p>
               <div className="mt-4 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-2 font-mono text-[11px] font-semibold text-blue-700">
-                tokoanda.kioshub.id
+                tokoanda.kioshub.my.id
               </div>
             </div>
 

@@ -1,4 +1,4 @@
-name: CI/CD Landing Page to vm-k3s
+﻿name: CI/CD Landing Page to vm-k3s
 
 on:
   push:
@@ -52,7 +52,7 @@ jobs:
           context: .
           push: true
           build-args: |
-            NEXT_PUBLIC_WEB_KASIR_URL=${{ vars.NEXT_PUBLIC_WEB_KASIR_URL || 'https://app.kioshub.example.com' }}
+            NEXT_PUBLIC_WEB_KASIR_URL=${{ vars.NEXT_PUBLIC_WEB_KASIR_URL || 'https://app.kioshub.my.id' }}
             NEXT_PUBLIC_API_BASE_URL=${{ vars.NEXT_PUBLIC_API_BASE_URL || '__SAME_ORIGIN__' }}
           tags: |
             ${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.tag }}

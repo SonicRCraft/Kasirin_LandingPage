@@ -1,4 +1,4 @@
-# Stage 1: Install dependencies
+﻿# Stage 1: Install dependencies
 FROM node:22-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -10,7 +10,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-ARG NEXT_PUBLIC_WEB_KASIR_URL=https://app.kioshub.example.com
+ARG NEXT_PUBLIC_WEB_KASIR_URL=https://app.kioshub.my.id
 ARG NEXT_PUBLIC_API_BASE_URL=__SAME_ORIGIN__
 ENV NEXT_PUBLIC_WEB_KASIR_URL=$NEXT_PUBLIC_WEB_KASIR_URL \
     NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \

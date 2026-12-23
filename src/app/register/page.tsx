@@ -733,7 +733,7 @@ function RegisterFlow() {
                         className="h-10 flex-1 bg-transparent px-3 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
                       />
                       <span className="border-l border-slate-200 bg-slate-100 px-3 py-2.5 font-mono text-xs font-semibold text-slate-600">
-                        .kioshub.id
+                        .kioshub.my.id
                       </span>
                     </div>
                     {subdomainStatus.message && (
@@ -876,7 +876,7 @@ function RegisterFlow() {
                       Selesaikan Pembayaran untuk Membuka Aplikasi WebKasir
                     </p>
                     <p className="mt-1 text-xs text-slate-600">
-                      Toko <strong>{tenantName}</strong> ({registeredSlug}.kioshub.id) sudah dibuat
+                      Toko <strong>{tenantName}</strong> ({registeredSlug}.kioshub.my.id) sudah dibuat
                       dengan status <strong>Menunggu Pembayaran</strong>. Anda belum dapat masuk ke
                       aplikasi kasir sebelum tagihan ini lunas.
                     </p>
@@ -929,7 +929,7 @@ function RegisterFlow() {
                       className="h-10 flex-1 bg-transparent px-3 font-mono text-sm text-slate-900 focus:outline-none"
                     />
                     <span className="border-l border-slate-200 bg-slate-100 px-3 py-2.5 font-mono text-xs font-semibold text-slate-600">
-                      .kioshub.id
+                      .kioshub.my.id
                     </span>
                   </div>
                   {subdomainStatus.message && (
@@ -1041,7 +1041,7 @@ function RegisterFlow() {
                   <p className="text-slate-600">
                     Alamat Kios:{' '}
                     <span className="font-mono font-semibold text-blue-600">
-                      {registeredSlug}.kioshub.id
+                      {registeredSlug}.kioshub.my.id
                     </span>
                   </p>
                   <p className="text-slate-600">
@@ -1095,7 +1095,7 @@ function RegisterFlow() {
                   <p className="text-slate-600">
                     Alamat Kios:{' '}
                     <span className="font-mono font-semibold text-blue-600">
-                      {registeredSlug}.kioshub.id
+                      {registeredSlug}.kioshub.my.id
                     </span>
                   </p>
                   <p className="text-slate-600">
